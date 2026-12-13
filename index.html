@@ -18,8 +18,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;600;700&display=swap" /></noscript>
     <style>
       /* Boot loader: drawn by the HTML itself, so it shows instantly while the app loads */
-      #boot{position:fixed;inset:0;z-index:999;background:#0f0f1e;color:#e9e9f5;display:grid;place-items:center;font:500 clamp(14px,1.6vw,18px)/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:transform .7s cubic-bezier(.7,0,.2,1)}
-      #boot.done{transform:translateY(-100%)}
+      #boot{position:fixed;inset:0;z-index:999;background:#0f0f1e;color:#e9e9f5;display:grid;place-items:center;animation:bt-lift .7s cubic-bezier(.7,0,.2,1) 1.5s forwards;font:500 clamp(14px,1.6vw,18px)/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:transform .7s cubic-bezier(.7,0,.2,1)}
       #boot .t{width:min(600px,88vw)}
       #boot .bar{height:3px;background:#1b1b30;border-radius:3px;overflow:hidden;margin-top:18px}
       #boot .bar i{display:block;height:100%;width:100%;background:#d8ff5a;transform-origin:0 50%;animation:bt-fill 1.25s cubic-bezier(.4,0,.2,1) both}
@@ -29,7 +28,7 @@
       #boot p:nth-child(2){animation-delay:.55s}#boot p:nth-child(3){animation-delay:.75s}#boot p:nth-child(4){animation-delay:.95s}#boot p:nth-child(5){animation-delay:1.15s}
       #boot .cur{display:inline-block;width:.6em;height:1.1em;background:#d8ff5a;vertical-align:-.2em;animation:bt-blink .8s steps(1) infinite}
       @keyframes bt-in{to{opacity:1}}@keyframes bt-type{from{width:0;opacity:1}to{width:28ch;opacity:1}}
-      @keyframes bt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bt-blink{50%{opacity:0}}
+      @keyframes bt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bt-blink{50%{opacity:0}}@keyframes bt-lift{to{transform:translateY(-100%);visibility:hidden}}
       @media (prefers-reduced-motion:reduce){#boot{display:none}}
     </style>
   </head>
