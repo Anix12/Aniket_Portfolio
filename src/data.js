@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const about = [
-  "I'm a full-stack software engineer from Pune. In six months at LeadsZone I've shipped production features across four product areas — WhatsApp, AI voice calling, the Android app and an education platform — used by real teams every day.",
+  "I'm a full-stack software engineer from Pune. In six months at LeadsZone I've shipped production features across five product areas — WhatsApp, AI voice calling, the Android app, an HR and payroll platform and an education platform — used by real teams every day.",
   "I like turning messy real-world problems into simple screens, and I care about the details that make software dependable: clean data, fast pages and code a teammate can pick up.",
   "Before LeadsZone I built full-stack MERN projects and solved 100+ LeetCode problems to sharpen my data structures and algorithms.",
 ];
@@ -31,7 +31,7 @@ export const experience = [
     period: "Jun 2026 – Present",
     // headline numbers: only facts that are public or about my own work, no client data
     impact: [
-      ["4", "product areas shipped"],
+      ["5", "product areas shipped"],
       ["9", "Indian languages in AI calling"],
       ["2", "platforms: web + Android"],
       ["CI/CD", "GitHub Actions to AWS"],
@@ -40,6 +40,7 @@ export const experience = [
       "Built the WhatsApp Cloud API module end to end: shared inbox, approved templates and the full chat on each lead, so agents reply from one screen instead of personal phones.",
       "Worked on AI voice calling that phones new leads in 9 Indian languages and saves the outcome and recording to the CRM, so teams follow up only on interested leads.",
       "Shipped features in the LeadsZone Android app (React Native, Expo) used by field and calling agents: calling, follow-ups and lead details.",
+      "Built SalaryRoll, a multi-company HR and payroll SaaS: selfie face-punch attendance with GPS geofence, leave approvals and Indian payroll (PF, ESIC, PT, TDS), live on Google Play.",
       "Built the parent and student dashboards for LeadsZone Academics, giving families attendance, fees and results in one place.",
       "Worked in a feature-branch and pull-request flow with GitHub Actions deploying to AWS on every merge.",
     ],
@@ -47,7 +48,7 @@ export const experience = [
   },
 ];
 
-export const featured = {
+export const companyProjects = [{
   name: "LeadsZone AI-powered CRM",
   impact: [
     ["7", "core product modules"],
@@ -70,7 +71,30 @@ export const featured = {
     ["Website", "https://leadszone.ai"],
     ["Android app", "https://play.google.com/store/apps/details?id=ai.leadszone.app"],
   ],
-};
+},
+{
+  name: "SalaryRoll HR & payroll",
+  impact: [
+    ["6", "HR modules"],
+    ["4", "statutory deductions: PF, ESIC, PT, TDS"],
+    ["Live", "on Google Play"],
+  ],
+  summary:
+    "A multi-company HR and payroll SaaS: staff punch in with a selfie on their phone, managers approve leave, and payroll runs with Indian statutory deductions.",
+  features: [
+    ["Employees", "Employee records, documents and branch-wise teams."],
+    ["Face punch attendance", "Selfie check-in with face match and a GPS geofence."],
+    ["Leave and advances", "Requests with manager and branch approvals."],
+    ["Payroll", "PF, ESIC, state-wise PT and TDS with payslips."],
+    ["Recruitment", "Job posts, candidate pipeline and interview links."],
+    ["Android app", "Published on Google Play for employees."],
+  ],
+  stack: ["Laravel", "React", "React Native", "MySQL", "AWS"],
+  links: [
+    ["Website", "https://salaryroll.com"],
+    ["Android app", "https://play.google.com/store/apps/details?id=com.salaryroll.app"],
+  ],
+}];
 
 export const projects = [
   {
@@ -122,7 +146,7 @@ export const education = [
 export const stats = [
   ["6 mo", "full-time engineering"],
   ["100+", "LeetCode problems solved"],
-  ["4", "shipped projects"],
+  ["5", "shipped projects"],
 ];
 
 export const marquee = ["React", "React Native", "Node.js", "Express", "Laravel", "MySQL", "MongoDB", "AWS", "Java", "JavaScript", "REST APIs", "Git", "GitHub Actions", "Expo"];

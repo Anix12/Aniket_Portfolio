@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { profile, about, stats, experience, featured, projects, skills, education } from "../data";
+import { profile, about, stats, experience, companyProjects, projects, skills, education } from "../data";
 
 function Section({ id, title, kicker, children, tone = "" }) {
   return (
@@ -81,8 +81,9 @@ export function Experience() {
 
 export function Work() {
   return (
-    <Section id="work" title="Selected work" kicker="One product I build at work, and the projects I built on my own.">
-      <article className="featured" onMouseMove={tilt} onMouseLeave={untilt}>
+    <Section id="work" title="Selected work" kicker="Two products I built at work, and the projects I built on my own.">
+      {companyProjects.map((featured, idx) => (
+      <article key={featured.name} className={"featured" + (idx % 2 ? " featured-alt" : "")} onMouseMove={tilt} onMouseLeave={untilt}>
         <div className="featured-head">
           <p className="featured-kind">Company project · {experience[0].period}</p>
           <h3>{featured.name}</h3>
@@ -99,6 +100,7 @@ export function Work() {
           {featured.features.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
         </ul>
       </article>
+      ))}
 
       <div className="projects">
         {projects.map((p) => (
