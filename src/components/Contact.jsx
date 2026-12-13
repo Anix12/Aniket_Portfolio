@@ -27,11 +27,11 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section reveal contact">
+    <section id="contact" className="section contact">
       <div className="wrap contact-grid">
         <div>
-          <h2 className="section-title">Contact</h2>
-          <p className="contact-lead">Hiring for a software engineering role, or want to talk about a project? Write to me.</p>
+          <h2 className="contact-big reveal">Let's build something.</h2>
+          <p className="contact-lead">Hiring a software engineer, or have a project in mind? Send me a message and I'll reply by email.</p>
           <ul className="contact-links">
             <li><a href={"mailto:" + profile.email}>{profile.email}</a></li>
             <li><a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -44,7 +44,7 @@ export function Contact() {
           <label>Name<input name="name" required value={form.name} onChange={set} autoComplete="name" /></label>
           <label>Email<input name="email" type="email" required value={form.email} onChange={set} autoComplete="email" /></label>
           <label>Message<textarea name="message" required rows="5" value={form.message} onChange={set} /></label>
-          <button className="btn btn-solid" type="submit" disabled={status.state === "sending"}>
+          <button className="btn btn-light" type="submit" disabled={status.state === "sending"}>
             {status.state === "sending" ? "Sending…" : "Send message"}
           </button>
           <p className={"form-status " + status.state} role="status">{status.text}</p>

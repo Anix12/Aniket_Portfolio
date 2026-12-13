@@ -1,31 +1,53 @@
 import { useState } from "react";
-import { profile, about, experience, featured, projects, skills, education } from "../data";
+import { profile, about, stats, experience, featured, projects, skills, education } from "../data";
 
-function Section({ id, title, children }) {
+function Section({ id, title, kicker, children, tone = "" }) {
   return (
-    <section id={id} className="section reveal">
+    <section id={id} className={"section " + tone}>
       <div className="wrap">
-        <h2 className="section-title">{title}</h2>
+        <div className="section-head reveal">
+          <h2 className="section-title">{title}</h2>
+          {kicker && <p className="section-kicker">{kicker}</p>}
+        </div>
         {children}
       </div>
     </section>
   );
 }
 
+// Cards lean toward the pointer a little (desktop only, off for reduced motion)
+const tilt = (e) => {
+  const el = e.currentTarget;
+  if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+  el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+  el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+  el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+};
+const untilt = (e) => { e.currentTarget.style.transform = ""; };
+
+function Tags({ list }) {
+  return <ul className="tags">{list.map((t) => <li key={t}>{t}</li>)}</ul>;
+}
+
 export function About() {
   const [photoOk, setPhotoOk] = useState(true);
   return (
-    <Section id="about" title="About">
+    <Section id="about" title="About me">
       <div className="about">
-        <div className="about-photo">
+        <div className="about-photo reveal">
           {photoOk ? (
-            <img src={profile.photo} alt="Aniket Adhav" width="320" height="380" loading="lazy" onError={() => setPhotoOk(false)} />
+            <img src={profile.photo} alt="Aniket Adhav" width="320" height="400" loading="lazy" onError={() => setPhotoOk(false)} />
           ) : (
             <span className="about-initials" aria-hidden="true">AA</span>
           )}
         </div>
-        <div className="about-text">
+        <div className="about-text reveal">
           {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          <dl className="stats">
+            {stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+          </dl>
         </div>
       </div>
     </Section>
@@ -35,59 +57,53 @@ export function About() {
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="timeline">
-        {experience.map((e) => (
-          <li key={e.company} className="job">
-            <div className="job-when">{e.period}</div>
-            <div className="job-body">
+      {experience.map((e) => (
+        <article key={e.company} className="job reveal">
+          <div className="job-top">
+            <div>
               <h3>{e.role}</h3>
-              <p className="job-co">{e.company} <span>{e.place}</span></p>
-              <ul className="job-points">
-                {e.points.map((p) => <li key={p.slice(0, 24)}>{p}</li>)}
-              </ul>
-              <Tags list={e.stack} />
+              <p className="job-co">{e.company}</p>
             </div>
-          </li>
-        ))}
-      </ol>
+            <p className="job-when">{e.period}<span>{e.place}</span></p>
+          </div>
+          <ul className="job-points">
+            {e.points.map((p) => <li key={p.slice(0, 24)}>{p}</li>)}
+          </ul>
+          <Tags list={e.stack} />
+        </article>
+      ))}
     </Section>
   );
 }
 
-function Tags({ list }) {
-  return <ul className="tags">{list.map((t) => <li key={t}>{t}</li>)}</ul>;
-}
-
 export function Work() {
   return (
-    <Section id="work" title="Work">
-      <article className="featured">
+    <Section id="work" title="Selected work" kicker="One product I build at work, and the projects I built on my own.">
+      <article className="featured reveal" onMouseMove={tilt} onMouseLeave={untilt}>
         <div className="featured-head">
-          <p className="featured-kind">Company project</p>
+          <p className="featured-kind">Company project · {experience[0].period}</p>
           <h3>{featured.name}</h3>
           <p className="featured-summary">{featured.summary}</p>
-          <div className="featured-links">
+          <Tags list={featured.stack} />
+          <div className="links">
             {featured.links.map(([l, u]) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}
           </div>
-          <Tags list={featured.stack} />
         </div>
-        <dl className="features">
-          {featured.features.map(([t, d]) => (
-            <div key={t} className="feature"><dt>{t}</dt><dd>{d}</dd></div>
-          ))}
-        </dl>
+        <ul className="features">
+          {featured.features.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
+        </ul>
       </article>
 
-      <h3 className="sub-title">Personal projects</h3>
       <div className="projects">
         {projects.map((p) => (
-          <article key={p.name} className="project">
-            <img src={p.image} alt={"Screenshot of " + p.name} width="900" height="560" loading="lazy" decoding="async" />
+          <article key={p.name} className="project reveal" onMouseMove={tilt} onMouseLeave={untilt}>
+            <div className="project-img"><img src={p.image} alt={"Screenshot of " + p.name} width="900" height="560" loading="lazy" decoding="async" /></div>
             <div className="project-body">
-              <h4>{p.name} <span>{p.when}</span></h4>
+              <p className="project-when">{p.when}</p>
+              <h3>{p.name}</h3>
               <p>{p.text}</p>
               <Tags list={p.stack} />
-              <div className="project-links">
+              <div className="links">
                 {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer">Live demo</a>}
                 <a href={p.code} target="_blank" rel="noopener noreferrer">Source code</a>
               </div>
@@ -101,18 +117,21 @@ export function Work() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <dl className="skills">
-        {skills.map(([group, list]) => (
-          <div key={group} className="skill-row"><dt>{group}</dt><dd>{list.join(", ")}</dd></div>
+    <Section id="skills" title="Skills" tone="tone-ink">
+      <div className="bento">
+        {skills.map(([group, list], i) => (
+          <div key={group} className={"bento-cell reveal b" + i}>
+            <h3>{group}</h3>
+            <ul>{list.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
         ))}
-      </dl>
-      <h3 className="sub-title">Education</h3>
-      <ul className="edu">
+      </div>
+      <h3 className="sub-title reveal">Education</h3>
+      <ol className="edu reveal">
         {education.map((e) => (
-          <li key={e.title}><div><strong>{e.title}</strong><span>{e.place}</span></div><span className="edu-when">{e.when}</span></li>
+          <li key={e.title}><span className="edu-when">{e.when}</span><div><strong>{e.title}</strong><span>{e.place}</span></div></li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }

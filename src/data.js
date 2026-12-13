@@ -5,7 +5,7 @@ export const profile = {
   role: "Software Engineer",
   location: "Pune, India",
   intro:
-    "I build CRM, calling and WhatsApp features that sales and admission teams use all day, on the web and on Android.",
+    "Full-stack software engineer. I build fast, reliable web and mobile apps with React, React Native, Node.js and Laravel, from the database to the last pixel.",
   email: "adhavaniket1221@gmail.com",
   photo: "profile.jpg", // add your photo as public/profile.jpg
   resume: "resume.pdf",
@@ -18,8 +18,8 @@ export const profile = {
 };
 
 export const about = [
-  "I'm a full-stack software engineer at LeadsZone, an AI-powered CRM used by colleges, consultancies and sales teams across India. Most of my work sits where the CRM meets the outside world: WhatsApp, phone calls and AI voice agents.",
-  "I like features that save a person real time, and I care about the details that make them dependable: a message that shows the right ticks, a call that lands on the right lead, a screen that loads fast on a cheap phone.",
+  "I'm a full-stack software engineer from Pune. For the last six months I've been shipping production features at LeadsZone, an AI-powered CRM: APIs, integrations, dashboards and an Android app used by real teams every day.",
+  "I like turning messy real-world problems into simple screens, and I care about the details that make software dependable: clean data, fast pages and code a teammate can pick up.",
   "Before LeadsZone I built full-stack MERN projects and solved 100+ LeetCode problems to sharpen my data structures and algorithms.",
 ];
 
@@ -104,13 +104,11 @@ export const education = [
   { title: "SSC (80%)", place: "Nutan School", when: "2019 – 2020" },
 ];
 
-// The hero animation: a lead's first minutes inside LeadsZone
-export const events = [
-  ["10:02:04", "lead.created", "Priya S., Meta lead form"],
-  ["10:02:05", "lead.assigned", "to counsellor Rahul"],
-  ["10:02:06", "whatsapp.sent", "welcome template ✓✓"],
-  ["10:03:10", "ai_call.started", "Hindi voice agent"],
-  ["10:05:24", "ai_call.ended", "interested, 2m 14s"],
-  ["10:05:25", "followup.set", "tomorrow 11:00"],
-  ["10:41:52", "whatsapp.received", "\"Please share the fees\""],
+export const stats = [
+  ["6 mo", "full-time engineering"],
+  ["100+", "LeetCode problems solved"],
+  ["4", "shipped projects"],
 ];
+
+export const marquee = ["React", "React Native", "Node.js", "Express", "Laravel", "MySQL", "MongoDB", "AWS", "Java", "JavaScript", "REST APIs", "Git", "GitHub Actions", "Expo"];
+
