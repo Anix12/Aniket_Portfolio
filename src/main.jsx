@@ -9,13 +9,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   </React.StrictMode>
 );
 
-// The boot screen lifts by itself in CSS (at 1.5 s, even if this script is slow). Here: start the hero intro as it lifts.
+// The boot screen opens by itself in CSS (shutters at ~1.8 s, gone at 2.5 s). Start the hero intro as the shutters open.
 const boot = document.getElementById("boot");
-const start = () => { document.documentElement.classList.add("booted"); window.dispatchEvent(new Event("booted")); };
+const start = () => { if (!document.documentElement.classList.contains("booted")) { document.documentElement.classList.add("booted"); window.dispatchEvent(new Event("booted")); } };
 if (boot) {
-  boot.addEventListener("animationstart", (e) => { if (e.animationName === "bt-lift") setTimeout(start, 250); });
-  boot.addEventListener("animationend", (e) => { if (e.animationName === "bt-lift" || e.animationName === "bt-hide") { start(); boot.remove(); } });
-  // safety net: never leave the page waiting
+  setTimeout(start, Math.max(0, 1850 - performance.now()));
   setTimeout(() => { start(); boot.remove(); }, Math.max(0, 2600 - performance.now()));
 } else {
   start();

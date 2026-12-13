@@ -17,34 +17,94 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;600;700&display=swap" /></noscript>
     <style>
-      /* Boot loader: drawn by the HTML itself, so it shows instantly while the app loads */
-      #boot{position:fixed;inset:0;z-index:999;background:#0f0f1e;color:#e9e9f5;display:grid;place-items:center;animation:bt-lift .7s cubic-bezier(.7,0,.2,1) 1.5s forwards;font:500 clamp(14px,1.6vw,18px)/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:transform .7s cubic-bezier(.7,0,.2,1)}
-      #boot .t{width:min(600px,88vw)}
-      #boot .bar{height:3px;background:#1b1b30;border-radius:3px;overflow:hidden;margin-top:18px}
-      #boot .bar i{display:block;height:100%;width:100%;background:#d8ff5a;transform-origin:0 50%;animation:bt-fill 1.25s cubic-bezier(.4,0,.2,1) both}
-      #boot p{margin:0;white-space:nowrap;overflow:hidden;opacity:0;animation:bt-in .01s both}
-      #boot .p{color:#d8ff5a}#boot .ok{color:#3fcf8e}#boot .dim{color:#8d8daa}#boot .b{color:#8fb0ff}
-      #boot p:nth-child(1){animation-delay:.05s;width:0;animation:bt-type .45s steps(28) .05s both}
-      #boot p:nth-child(2){animation-delay:.55s}#boot p:nth-child(3){animation-delay:.75s}#boot p:nth-child(4){animation-delay:.95s}#boot p:nth-child(5){animation-delay:1.15s}
-      #boot .cur{display:inline-block;width:.6em;height:1.1em;background:#d8ff5a;vertical-align:-.2em;animation:bt-blink .8s steps(1) infinite}
-      @keyframes bt-in{to{opacity:1}}@keyframes bt-type{from{width:0;opacity:1}to{width:28ch;opacity:1}}
-      @keyframes bt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bt-blink{50%{opacity:0}}@keyframes bt-lift{to{transform:translateY(-100%);visibility:hidden}}
-      @media (prefers-reduced-motion:reduce){#boot p,#boot .bar i{animation:none!important;opacity:1;width:auto}#boot{animation:bt-hide 0s 1.2s forwards}}@keyframes bt-hide{to{visibility:hidden;opacity:0}}
+      /* Boot screen: plain HTML + CSS so it paints instantly; it removes itself even if the app script is slow */
+      #boot{position:fixed;inset:0;z-index:999;color:#e9e9f5;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;animation:bt-gone 0s 2.5s forwards}
+      #boot .sh{position:absolute;top:0;bottom:0;width:20.2%;background:#0f0f1e;animation:bt-up .6s cubic-bezier(.75,0,.2,1) forwards}
+      #boot .sh:nth-child(1){left:0;animation-delay:1.75s}#boot .sh:nth-child(2){left:20%;animation-delay:1.82s}#boot .sh:nth-child(3){left:40%;animation-delay:1.89s}#boot .sh:nth-child(4){left:60%;animation-delay:1.96s}#boot .sh:nth-child(5){left:80%;animation-delay:2.03s}
+      #boot .in{position:absolute;inset:0;animation:bt-out .35s 1.55s ease-in forwards}
+      #boot .code{position:absolute;inset:-10% 0 0 6%;font-size:13px;line-height:1.9;color:#26264a;white-space:pre;animation:bt-scroll 2s linear both;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 75%);mask-image:linear-gradient(90deg,#000 30%,transparent 75%)}
+      #boot .mid{position:absolute;left:6vw;right:6vw;top:50%;transform:translateY(-50%)}
+      #boot .tag{color:#d8ff5a;font-size:clamp(12px,1.2vw,14px);letter-spacing:.02em;margin:0 0 18px}
+      #boot .nm{font:800 clamp(38px,9vw,128px)/.95 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em;color:#fff;margin:0;white-space:nowrap}
+      #boot .nm span{display:inline}#boot .nm .s{color:#3127ff}
+      #boot .ln{height:2px;background:#22223c;margin-top:28px;position:relative;overflow:hidden}
+      #boot .ln i{position:absolute;inset:0;background:#d8ff5a;transform-origin:0 50%;animation:bt-fill 1.45s cubic-bezier(.3,0,.2,1) both}
+      #boot .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:clamp(12px,1.2vw,14px);color:#8d8daa}
+      #boot .pct{position:absolute;right:6vw;bottom:6vh;font:800 clamp(56px,12vw,170px)/1 system-ui,-apple-system,sans-serif;color:#1b1b30;letter-spacing:-.06em}
+      @keyframes bt-up{to{transform:translateY(-101%)}}@keyframes bt-out{to{opacity:0;transform:translateY(-12px)}}
+      @keyframes bt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bt-scroll{from{transform:translateY(0)}to{transform:translateY(-22%)}}
+      @keyframes bt-gone{to{visibility:hidden}}
+      @media (prefers-reduced-motion:reduce){#boot .code,#boot .ln i{animation:none}#boot .sh{animation:bt-gone 0s 1.2s forwards}#boot .in{animation:bt-gone 0s 1.2s forwards}#boot{animation:bt-gone 0s 1.2s forwards}}
     </style>
   </head>
   <body>
     <div id="boot" aria-hidden="true">
-      <div class="t">
-        <div>
-          <p><span class="p">~/aniket ❯</span> npm run portfolio</p>
-          <p class="dim">  compiling react, node, laravel, expo…</p>
-          <p><span class="ok">✓</span> 4 projects · 1 company product</p>
-          <p><span class="ok">✓</span> built in <span class="b">0.84s</span></p>
-          <p><span class="p">→</span> launching <span class="cur"></span></p>
+      <div class="sh"></div><div class="sh"></div><div class="sh"></div><div class="sh"></div><div class="sh"></div>
+      <div class="in">
+        <div class="code">import { Engineer } from "@aniket/core";
+const stack = ["react", "node", "laravel", "expo"];
+export async function build(ideas) {
+  const app = await Engineer.design(ideas);
+  await app.test({ coverage: "high" });
+  return app.ship({ target: "production" });
+}
+router.get("/projects", auth, list);
+SELECT name, stack FROM projects WHERE shipped = 1;
+useEffect(() =&gt; { connect(); return disconnect; }, []);
+git commit -m "feat: make it fast"
+npm run build  ✓ built in 0.84s
+const profile = { name: "Aniket Adhav", role: "SWE" };
+await queue.dispatch(new SendWhatsApp(lead));
+docker compose up -d   # api, db, cache
+export default function App() { return &lt;Portfolio /&gt; }
+import { Engineer } from "@aniket/core";
+const stack = ["react", "node", "laravel", "expo"];
+export async function build(ideas) {
+  const app = await Engineer.design(ideas);
+  await app.test({ coverage: "high" });
+  return app.ship({ target: "production" });
+}
+router.get("/projects", auth, list);
+SELECT name, stack FROM projects WHERE shipped = 1;
+useEffect(() =&gt; { connect(); return disconnect; }, []);
+git commit -m "feat: make it fast"
+npm run build  ✓ built in 0.84s
+const profile = { name: "Aniket Adhav", role: "SWE" };
+await queue.dispatch(new SendWhatsApp(lead));
+docker compose up -d   # api, db, cache
+export default function App() { return &lt;Portfolio /&gt; }</div>
+        <div class="pct"><span id="bt-pct">0</span>%</div>
+        <div class="mid">
+          <p class="tag">&gt; initialising portfolio</p>
+          <p class="nm" id="bt-name">ANIKET ADHAV</p>
+          <div class="ln"><i></i></div>
+          <div class="meta"><span id="bt-step">loading modules</span><span>software engineer</span></div>
         </div>
-        <div class="bar"><i></i></div>
       </div>
     </div>
+    <script>
+      // decode the name from random characters, count to 100, and name each step
+      (function () {
+        var el = document.getElementById("bt-name"), pct = document.getElementById("bt-pct"), step = document.getElementById("bt-step");
+        if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) { if (pct) pct.textContent = "100"; return; }
+        var name = "ANIKET ADHAV", chars = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/{}#$%&*", t0 = performance.now(), dur = 1400;
+        var steps = [[0, "loading modules"], [0.35, "compiling components"], [0.7, "connecting APIs"], [0.95, "ready"]];
+        function frame(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), out = "";
+          for (var i = 0; i < name.length; i++) {
+            var c = name[i];
+            if (c === " ") { out += "<span> </span>"; continue; }
+            var done = k > 0.25 + (i / name.length) * 0.6;
+            out += done ? "<span>" + c + "</span>" : '<span class="s">' + chars[(Math.random() * chars.length) | 0] + "</span>";
+          }
+          el.innerHTML = out;
+          pct.textContent = Math.round(e * 100);
+          for (var j = steps.length - 1; j >= 0; j--) if (k >= steps[j][0]) { step.textContent = steps[j][1]; break; }
+          if (k < 1) requestAnimationFrame(frame); else el.textContent = name;
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
