@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { About, Experience, Work, Skills } from "./components/Sections";
 import { Contact } from "./components/Contact";
 import { ResumeViewer } from "./components/ResumeViewer";
+import { Terminal } from "./components/Terminal";
 import { profile } from "./data";
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
         <div className="wrap">© {new Date().getFullYear()} {profile.name}</div>
       </footer>
       <ResumeViewer />
+      <Terminal />
     </>
   );
 }

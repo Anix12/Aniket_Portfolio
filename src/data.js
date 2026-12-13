@@ -20,7 +20,7 @@ export const profile = {
 export const about = [
   "I'm a full-stack software engineer from Pune. In six months at LeadsZone I've shipped production features across five product areas — WhatsApp, AI voice calling, the Android app, an HR and payroll platform and an education platform — used by real teams every day.",
   "I like turning messy real-world problems into simple screens, and I care about the details that make software dependable: clean data, fast pages and code a teammate can pick up.",
-  "Before LeadsZone I built full-stack MERN projects and solved 100+ LeetCode problems to sharpen my data structures and algorithms.",
+  "Before LeadsZone I built full-stack MERN projects and solved 150+ LeetCode questions to sharpen my data structures and algorithms.",
 ];
 
 export const experience = [
@@ -145,7 +145,7 @@ export const education = [
 
 export const stats = [
   ["6 mo", "full-time engineering"],
-  ["100+", "LeetCode problems solved"],
+  ["150+", "LeetCode questions solved"],
   ["5", "shipped projects"],
 ];
 
