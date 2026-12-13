@@ -1,43 +1,23 @@
-# 🌐 My Portfolio
+# Aniket Adhav – portfolio
 
-![Portfolio Banner](https://img.shields.io/badge/Aniket%20Adhav-Portfolio-blueviolet?style=for-the-badge&logo=react)  
+Personal portfolio of Aniket Adhav, software engineer at LeadsZone.
 
-A modern, responsive **developer portfolio** built with **React + TailwindCSS**, showcasing my projects, skills, and contact information.
+Live: https://portfolio-aniket-gamma.vercel.app/
 
----  
-  
-## 🌍 Live Demo  
-🔗 [Portfolio Link ](https://portfolio-aniket-gamma.vercel.app/)   
+## Stack
+React 18 + Vite, plain CSS (no UI framework), EmailJS for the contact form (loaded only when a message is sent). Deployed on Vercel.
 
---
-  
-## 🚀 Features
-- 🎨 **Responsive Design** – Works on all devices
-- ⚡ **Fast & Optimized** – Built with React + Vite
-- 🖼️ **Project Showcase** – Highlight your best work
-- 📧 **Contact Form** – Send messages directly
+## Edit the content
+All text (experience, projects, skills, education, links) is in `src/data.js`. Put your photo at `public/profile.jpg` and your resume at `public/resume.pdf`.
 
----
-
-## 🛠️ Tech Stack  
-- **Frontend**: React, TailwindCSS,  Material UI 
-- **Deployment**: Vercel   
-- **Version Control**: Git + GitHub  
-
----
-
-## 📂 Project Structure
-
-## ⚙️ Installation & Setup
+## Run locally
 ```bash
-# Clone repo
-git clone https://github.com/your-username/portfolio.git
-
-# Navigate
-cd portfolio
-
-# Install dependencies
+git clone https://github.com/Anix12/Aniket_Portfolio.git
+cd Aniket_Portfolio
 npm install
-
-# Run locally
 npm run dev
+```
+
+## Contact form
+Set these in Vercel (Project → Settings → Environment Variables) and in a local `.env`:
+`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`.

@@ -1,41 +1,37 @@
-import "./App.css";
-import { Navbar } from "./components/Navbar";
+import { useEffect } from "react";
+import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { Projects } from "./components/Projects";
+import { About, Experience, Work, Skills } from "./components/Sections";
 import { Contact } from "./components/Contact";
-import { useEffect, useState } from "react";
-import emailjs from "@emailjs/browser";
-import { motion } from "framer-motion";
-import { Education } from "./components/Education";
+import { profile } from "./data";
 
-function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
-
+export default function App() {
+  // Sections ease in once as they reach the screen (skipped when the visitor prefers less motion)
   useEffect(() => {
-    setIsLoaded(true);
-    emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   return (
-    <div className={`app ${isLoaded ? "loaded" : ""}`}>
-      <Navbar />
-
+    <>
+      <a className="skip" href="#about">Skip to content</a>
+      <Nav />
       <Hero />
-      <Education />
-      <Projects />
-      <Contact />
-
-      <motion.footer
-        className="footer"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <p> &copy; 2025 Aniket. All rights reserved.</p>
-      </motion.footer>
-    </div>
+      <main>
+        <About />
+        <Experience />
+        <Work />
+        <Skills />
+        <Contact />
+      </main>
+      <footer className="footer">
+        <div className="wrap">© {new Date().getFullYear()} {profile.name}</div>
+      </footer>
+    </>
   );
 }
-
-export default App;

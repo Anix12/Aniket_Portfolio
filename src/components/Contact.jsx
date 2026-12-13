@@ -1,159 +1,55 @@
-import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { useState } from "react";
+import { profile } from "../data";
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-};
+const empty = { name: "", email: "", message: "" };
 
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
+export function Contact() {
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState({ state: "idle", text: "" });
+  const set = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-export const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const [formStatus, setFormStatus] = useState({
-    submitting: false,
-    success: false,
-    error: false,
-    message: "",
-  });
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
+  const send = async (e) => {
     e.preventDefault();
-
-    setFormStatus({
-      submitting: true,
-      success: false,
-      error: false,
-      message: "",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
-
+    setStatus({ state: "sending", text: "" });
     try {
+      const { default: emailjs } = await import("@emailjs/browser"); // loaded only when someone sends
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        }
+        form,
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
       );
-
-      setFormStatus({
-        submitting: false,
-        success: true,
-        error: false,
-        message: "Message sent successfully!",
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-    } catch (error) {
-      setFormStatus({
-        submitting: false,
-        success: false,
-        error: true,
-        message: "Failed to send message. Please try again.",
-      });
+      setForm(empty); // clear only after it was sent
+      setStatus({ state: "sent", text: "Message sent. I'll reply by email soon." });
+    } catch {
+      setStatus({ state: "error", text: "The message didn't send. Your text is still here, so try again or email me directly." });
     }
   };
 
   return (
-    <motion.section
-      id="contact"
-      className="contact"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <motion.h2
-        variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        viewport={{ once: true }}
-      >
-        Get in Touch
-      </motion.h2>
-
-      <motion.div className="contact-content" variants={fadeInUp}>
-        <motion.form className="contact-form" onSubmit={handleSubmit}>
-          <motion.input
-            type="text"
-            name="name"
-            placeholder="Your Name..."
-            required
-            whileFocus={{ scale: 1.02 }}
-            onChange={handleInputChange}
-            value={formData.name}
-          />
-          <motion.input
-            type="email"
-            name="email"
-            placeholder="Your Email..."
-            required
-            whileFocus={{ scale: 1.02 }}
-            onChange={handleInputChange}
-            value={formData.email}
-          />
-          <motion.textarea
-            name="message"
-            placeholder="Your Message..."
-            required
-            whileFocus={{ scale: 1.02 }}
-            onChange={handleInputChange}
-            value={formData.message}
-          />
-
-          <motion.button
-            className="submit-btn"
-            type="submit"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            disabled={formStatus.submitting}
-          >
-            {formStatus.submitting ? "Sending..." : "Send Message"}
-          </motion.button>
-
-          {formStatus.message && (
-            <motion.div
-              className={`form-status ${
-                formStatus.success ? "success" : "error"
-              } `}
-            >
-              {formStatus.message}
-            </motion.div>
-          )}
-        </motion.form>
-      </motion.div>
-    </motion.section>
+    <section id="contact" className="section reveal contact">
+      <div className="wrap contact-grid">
+        <div>
+          <h2 className="section-title">Contact</h2>
+          <p className="contact-lead">Hiring for a software engineering role, or want to talk about a project? Write to me.</p>
+          <ul className="contact-links">
+            <li><a href={"mailto:" + profile.email}>{profile.email}</a></li>
+            <li><a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={profile.links.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+            <li><a href={profile.links.x} target="_blank" rel="noopener noreferrer">X</a></li>
+          </ul>
+        </div>
+        <form className="form" onSubmit={send}>
+          <label>Name<input name="name" required value={form.name} onChange={set} autoComplete="name" /></label>
+          <label>Email<input name="email" type="email" required value={form.email} onChange={set} autoComplete="email" /></label>
+          <label>Message<textarea name="message" required rows="5" value={form.message} onChange={set} /></label>
+          <button className="btn btn-solid" type="submit" disabled={status.state === "sending"}>
+            {status.state === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p className={"form-status " + status.state} role="status">{status.text}</p>
+        </form>
+      </div>
+    </section>
   );
-};
+}
