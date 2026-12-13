@@ -116,6 +116,14 @@ html:not(.booted) .hero-actions, html:not(.booted) .hero-hint, html:not(.booted)
 .job-points li { position: relative; padding-left: 1.6rem; }
 .job-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: .6rem; border-radius: 2px; background: var(--blue); transform: rotate(45deg); }
 
+.impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 1.4rem 0; border-block: 1px solid var(--line); }
+.impact dt { font: 800 clamp(1.7rem, 3.4vw, 2.5rem)/1 var(--display); color: var(--blue); letter-spacing: -.03em; }
+.impact dd { margin: .45rem 0 0; font-size: .92rem; color: var(--muted); font-weight: 600; }
+.impact-dark { grid-template-columns: repeat(3, minmax(0, 1fr)); border-color: rgba(255, 255, 255, .14); margin: 0 0 1.4rem; }
+.impact-dark dt { color: var(--lime); font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
+.impact-dark dd { color: rgba(255, 255, 255, .7); }
+.project-impact { display: inline-block; font-weight: 700; font-size: .9rem; color: var(--ink); background: var(--lime); padding: .2rem .6rem; border-radius: 8px; margin-bottom: .8rem; }
+
 /* Work */
 .featured { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; gap: 3rem; padding: clamp(1.6rem, 4vw, 3.2rem); border-radius: 32px; background: var(--ink); color: #fff; overflow: hidden; transition: transform .25s ease; }
 .featured::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px circle at var(--gx, 80%) var(--gy, 20%), rgba(49, 39, 255, .55), transparent 60%); pointer-events: none; }
@@ -193,6 +201,7 @@ html:not(.booted) .hero-actions, html:not(.booted) .hero-hint, html:not(.booted)
   .bento { grid-template-columns: 1fr 1fr; }
   .b0, .b4 { grid-column: span 2; }
   .job-points { grid-template-columns: 1fr; }
+  .impact { grid-template-columns: 1fr 1fr; }
 }
 
 /* Phone */
@@ -211,6 +220,7 @@ html:not(.booted) .hero-actions, html:not(.booted) .hero-hint, html:not(.booted)
   .stats { gap: .6rem; }
   .stats dd { font-size: .85rem; }
   .projects, .features { grid-template-columns: 1fr; }
+  .impact-dark { grid-template-columns: 1fr 1fr; }
   .bento { grid-template-columns: 1fr; }
   .b0, .b4 { grid-column: auto; }
   .job-when { text-align: left; }

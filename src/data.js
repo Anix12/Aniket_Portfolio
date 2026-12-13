@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const about = [
-  "I'm a full-stack software engineer from Pune. For the last six months I've been shipping production features at LeadsZone, an AI-powered CRM: APIs, integrations, dashboards and an Android app used by real teams every day.",
+  "I'm a full-stack software engineer from Pune. In six months at LeadsZone I've shipped production features across four product areas — WhatsApp, AI voice calling, the Android app and an education platform — used by real teams every day.",
   "I like turning messy real-world problems into simple screens, and I care about the details that make software dependable: clean data, fast pages and code a teammate can pick up.",
   "Before LeadsZone I built full-stack MERN projects and solved 100+ LeetCode problems to sharpen my data structures and algorithms.",
 ];
@@ -29,12 +29,19 @@ export const experience = [
     company: "LeadsZone · AI-powered CRM",
     place: "Pune · Full-time",
     period: "Jun 2026 – Present",
+    // headline numbers: only facts that are public or about my own work, no client data
+    impact: [
+      ["4", "product areas shipped"],
+      ["9", "Indian languages in AI calling"],
+      ["2", "platforms: web + Android"],
+      ["CI/CD", "GitHub Actions to AWS"],
+    ],
     points: [
-      "Built the WhatsApp Cloud API module: shared inbox, approved templates and the WhatsApp chat on each lead's timeline, on web and Android.",
-      "Worked on AI voice calling: AI agents that call leads in Indian languages, with call logs, outcomes and recordings in the CRM.",
-      "Developed features in the LeadsZone Android app (React Native, Expo): calling, follow-ups and lead details.",
-      "Built the parent and student dashboards for LeadsZone Academics, the school and college management product.",
-      "Shipped through GitHub pull requests with CI/CD that deploys to AWS on every merge.",
+      "Built the WhatsApp Cloud API module end to end: shared inbox, approved templates and the full chat on each lead, so agents reply from one screen instead of personal phones.",
+      "Worked on AI voice calling that phones new leads in 9 Indian languages and saves the outcome and recording to the CRM, so teams follow up only on interested leads.",
+      "Shipped features in the LeadsZone Android app (React Native, Expo) used by field and calling agents: calling, follow-ups and lead details.",
+      "Built the parent and student dashboards for LeadsZone Academics, giving families attendance, fees and results in one place.",
+      "Worked in a feature-branch and pull-request flow with GitHub Actions deploying to AWS on every merge.",
     ],
     stack: ["Laravel", "React", "React Native", "MySQL", "AWS"],
   },
@@ -42,6 +49,11 @@ export const experience = [
 
 export const featured = {
   name: "LeadsZone AI-powered CRM",
+  impact: [
+    ["7", "core product modules"],
+    ["9", "languages for AI calls"],
+    ["2", "platforms, one backend"],
+  ],
   summary:
     "A multi-company CRM for education and sales teams: leads come in from ads and websites, agents call and message them, and managers see every step live.",
   features: [
@@ -63,6 +75,7 @@ export const featured = {
 export const projects = [
   {
     name: "URL shortener with AI",
+    impact: "AI writes a summary and tags for every link",
     when: "Nov 2024 – Mar 2025",
     text: "Custom short links with click analytics, JWT login and AI-written summaries and tags for each link.",
     stack: ["React", "Node.js", "Express", "MongoDB"],
@@ -72,6 +85,7 @@ export const projects = [
   },
   {
     name: "Wanderlust",
+    impact: "Full booking-style flow, live on Render",
     when: "Jan 2024 – May 2024",
     text: "A rental listing platform with login, image uploads on Cloudinary and map locations for every listing.",
     stack: ["Node.js", "Express", "EJS", "MongoDB"],
@@ -81,6 +95,7 @@ export const projects = [
   },
   {
     name: "Freelancer Hub",
+    impact: "Jobs, applications and accounts in one app",
     when: "2024",
     text: "A freelancer marketplace with job listings, applications and user accounts.",
     stack: ["Node.js", "Express", "EJS", "MongoDB"],

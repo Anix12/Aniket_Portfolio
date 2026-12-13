@@ -66,6 +66,9 @@ export function Experience() {
             </div>
             <p className="job-when">{e.period}<span>{e.place}</span></p>
           </div>
+          <dl className="impact">
+            {e.impact.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+          </dl>
           <ul className="job-points">
             {e.points.map((p) => <li key={p.slice(0, 24)}>{p}</li>)}
           </ul>
@@ -84,6 +87,9 @@ export function Work() {
           <p className="featured-kind">Company project · {experience[0].period}</p>
           <h3>{featured.name}</h3>
           <p className="featured-summary">{featured.summary}</p>
+          <dl className="impact impact-dark">
+            {featured.impact.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+          </dl>
           <Tags list={featured.stack} />
           <div className="links">
             {featured.links.map(([l, u]) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}
@@ -101,6 +107,7 @@ export function Work() {
             <div className="project-body">
               <p className="project-when">{p.when}</p>
               <h3>{p.name}</h3>
+              {p.impact && <p className="project-impact">{p.impact}</p>}
               <p>{p.text}</p>
               <Tags list={p.stack} />
               <div className="links">
