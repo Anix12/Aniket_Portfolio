@@ -7,8 +7,9 @@ function useParticleName(canvasRef, text) {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let parts = [], raf = 0, w = 0, h = 0, dpr = 1;
+    let parts = [], raf = 0, w = 0, h = 0, dpr = 1, visible = true, first = true;
     const mouse = { x: -9999, y: -9999 };
+    const wake = () => { if (!raf && visible && !reduce) raf = requestAnimationFrame(draw); };
 
     const build = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -20,48 +21,54 @@ function useParticleName(canvasRef, text) {
       const o = off.getContext("2d");
       let size = Math.min(h * 0.9, w / (text.length * 0.62));
       o.font = `800 ${size}px Unbounded, system-ui, sans-serif`;
+      if (o.measureText(text).width > w) { size *= w / o.measureText(text).width; o.font = `800 ${size}px Unbounded, system-ui, sans-serif`; }
       o.textAlign = "left"; o.textBaseline = "middle";
       o.fillStyle = "#fff";
       o.fillText(text, 0, h / 2);
       const data = o.getImageData(0, 0, w, h).data;
-      const gap = w < 600 ? 3 : 4;
+      const gap = w < 600 ? 4 : 5;
       const next = [];
       for (let y = 0; y < h; y += gap)
         for (let x = 0; x < w; x += gap)
           if (data[(y * w + x) * 4 + 3] > 128) {
             const old = parts[next.length];
-            next.push({ tx: x, ty: y, x: old ? old.x : Math.random() * w, y: old ? old.y : h + Math.random() * h, vx: 0, vy: 0, r: gap * 0.42 });
+            // first load: every dot starts somewhere random and flies into its letter
+            next.push({ tx: x, ty: y, x: old ? old.x : (first ? Math.random() * w : x), y: old ? old.y : (first ? Math.random() * h * 1.6 - h * 0.3 : y), vx: 0, vy: 0, r: gap * 0.42, k: 0.02 + Math.random() * 0.05 });
           }
-      parts = next;
+      parts = next; first = false;
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = "#ffffff";
+      let moving = 0;
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 6400) { const f = (6400 - d2) / 6400 * 6; const d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
-        p.vx += (p.tx - p.x) * 0.06; p.vy += (p.ty - p.y) * 0.06;
-        p.vx *= 0.78; p.vy *= 0.78;
+        p.vx += (p.tx - p.x) * p.k; p.vy += (p.ty - p.y) * p.k;
+        p.k = Math.min(0.06, p.k + 0.0006);
+        p.vx *= 0.8; p.vy *= 0.8;
         p.x += p.vx; p.y += p.vy;
+        if (Math.abs(p.vx) + Math.abs(p.vy) > 0.05 || Math.abs(p.tx - p.x) > 0.5) moving++;
         ctx.fillRect(p.x, p.y, p.r * 2, p.r * 2);
       }
-      raf = requestAnimationFrame(draw);
+      // nothing moving and no pointer near: stop the loop until the pointer comes back (saves battery, keeps scrolling smooth)
+      raf = moving && visible ? requestAnimationFrame(draw) : 0;
     };
 
-    const onMove = (e) => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; mouse.x = t.clientX - r.left; mouse.y = t.clientY - r.top; };
+    const onMove = (e) => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; mouse.x = t.clientX - r.left; mouse.y = t.clientY - r.top; wake(); };
     const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
-    const ro = new ResizeObserver(() => { build(); if (reduce) { parts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); draw(); cancelAnimationFrame(raf); } });
+    const ro = new ResizeObserver(() => { build(); if (reduce) { parts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); draw(); cancelAnimationFrame(raf); raf = 0; } else wake(); });
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); });
 
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      ro.observe(canvas);
-      if (!reduce) { raf = requestAnimationFrame(draw); }
-    });
+    // don't wait long for the web font: start within 350 ms either way
+    const fontReady = document.fonts ? Promise.race([document.fonts.load("800 40px Unbounded"), new Promise((r) => setTimeout(r, 350))]) : Promise.resolve();
+    fontReady.then(() => { ro.observe(canvas); io.observe(canvas); });
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("touchmove", onMove, { passive: true });
     canvas.addEventListener("pointerleave", onLeave);
     canvas.addEventListener("touchend", onLeave);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); canvas.removeEventListener("pointermove", onMove); canvas.removeEventListener("touchmove", onMove); canvas.removeEventListener("pointerleave", onLeave); canvas.removeEventListener("touchend", onLeave); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); canvas.removeEventListener("pointermove", onMove); canvas.removeEventListener("touchmove", onMove); canvas.removeEventListener("pointerleave", onLeave); canvas.removeEventListener("touchend", onLeave); };
   }, [canvasRef, text]);
 }
 

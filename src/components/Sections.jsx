@@ -5,7 +5,7 @@ function Section({ id, title, kicker, children, tone = "" }) {
   return (
     <section id={id} className={"section " + tone}>
       <div className="wrap">
-        <div className="section-head reveal">
+        <div className="section-head">
           <h2 className="section-title">{title}</h2>
           {kicker && <p className="section-kicker">{kicker}</p>}
         </div>
@@ -36,14 +36,14 @@ export function About() {
   return (
     <Section id="about" title="About me">
       <div className="about">
-        <div className="about-photo reveal">
+        <div className="about-photo">
           {photoOk ? (
             <img src={profile.photo} alt="Aniket Adhav" width="320" height="400" loading="lazy" onError={() => setPhotoOk(false)} />
           ) : (
             <span className="about-initials" aria-hidden="true">AA</span>
           )}
         </div>
-        <div className="about-text reveal">
+        <div className="about-text">
           {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
           <dl className="stats">
             {stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
@@ -58,7 +58,7 @@ export function Experience() {
   return (
     <Section id="experience" title="Experience">
       {experience.map((e) => (
-        <article key={e.company} className="job reveal">
+        <article key={e.company} className="job">
           <div className="job-top">
             <div>
               <h3>{e.role}</h3>
@@ -79,7 +79,7 @@ export function Experience() {
 export function Work() {
   return (
     <Section id="work" title="Selected work" kicker="One product I build at work, and the projects I built on my own.">
-      <article className="featured reveal" onMouseMove={tilt} onMouseLeave={untilt}>
+      <article className="featured" onMouseMove={tilt} onMouseLeave={untilt}>
         <div className="featured-head">
           <p className="featured-kind">Company project · {experience[0].period}</p>
           <h3>{featured.name}</h3>
@@ -96,7 +96,7 @@ export function Work() {
 
       <div className="projects">
         {projects.map((p) => (
-          <article key={p.name} className="project reveal" onMouseMove={tilt} onMouseLeave={untilt}>
+          <article key={p.name} className="project" onMouseMove={tilt} onMouseLeave={untilt}>
             <div className="project-img"><img src={p.image} alt={"Screenshot of " + p.name} width="900" height="560" loading="lazy" decoding="async" /></div>
             <div className="project-body">
               <p className="project-when">{p.when}</p>
@@ -120,14 +120,14 @@ export function Skills() {
     <Section id="skills" title="Skills" tone="tone-ink">
       <div className="bento">
         {skills.map(([group, list], i) => (
-          <div key={group} className={"bento-cell reveal b" + i}>
+          <div key={group} className={"bento-cell b" + i}>
             <h3>{group}</h3>
             <ul>{list.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         ))}
       </div>
-      <h3 className="sub-title reveal">Education</h3>
-      <ol className="edu reveal">
+      <h3 className="sub-title">Education</h3>
+      <ol className="edu">
         {education.map((e) => (
           <li key={e.title}><span className="edu-when">{e.when}</span><div><strong>{e.title}</strong><span>{e.place}</span></div></li>
         ))}

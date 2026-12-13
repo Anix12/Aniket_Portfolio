@@ -30,7 +30,7 @@ export function Contact() {
     <section id="contact" className="section contact">
       <div className="wrap contact-grid">
         <div>
-          <h2 className="contact-big reveal">Let's build something.</h2>
+          <h2 className="contact-big">Let's build something.</h2>
           <p className="contact-lead">Hiring a software engineer, or have a project in mind? Send me a message and I'll reply by email.</p>
           <ul className="contact-links">
             <li><a href={"mailto:" + profile.email}>{profile.email}</a></li>
