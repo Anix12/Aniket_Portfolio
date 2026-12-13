@@ -2,7 +2,7 @@
 // section underneath, then the pixels dissolve away to reveal it. One canvas, drawn incrementally.
 let busy = false;
 
-export function pixelJump(e, hash) {
+export function pixelJump(e, hash, label) {
   if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) return;
   const target = document.querySelector(hash);
   if (!target || busy || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // normal link scroll
@@ -20,7 +20,7 @@ export function pixelJump(e, hash) {
   canvas.width = W * dpr; canvas.height = H * dpr;
   const hud = document.createElement("div");
   hud.className = "px-hud";
-  hud.innerHTML = `<p class="px-path">${hash.slice(1)}</p><p class="px-count">Loading 0%</p><div class="px-bar"><span></span></div>`;
+  hud.innerHTML = `<p class="px-path">${label || hash.slice(1)}</p><p class="px-count">Loading 0%</p><div class="px-bar"><span></span></div>`;
   wrap.append(canvas, hud);
   document.body.appendChild(wrap);
   const ctx = canvas.getContext("2d");
@@ -59,9 +59,9 @@ export function pixelJump(e, hash) {
         ctx.fillStyle = "#0f0f1e"; ctx.fillRect(0, 0, W, H);
         hud.classList.add("px-on");
         // jump while fully covered
-        const top = target.getBoundingClientRect().top + window.scrollY - 70;
+        const top = hash === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 70);
         window.scrollTo({ top, behavior: "instant" });
-        history.replaceState(null, "", hash);
+        history.replaceState(null, "", hash === "#top" ? location.pathname + location.search : hash);
         jumped = true;
       }
       const p = Math.round(((t) / (IN + HOLD)) * 100);
@@ -80,8 +80,7 @@ export function pixelJump(e, hash) {
     } else {
       wrap.remove();
       busy = false;
-      target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+      if (hash !== "#top") { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
       return;
     }
     requestAnimationFrame(frame);
