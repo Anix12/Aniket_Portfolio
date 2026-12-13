@@ -63,7 +63,9 @@ function useParticleName(canvasRef, text) {
 
     // don't wait long for the web font: start within 350 ms either way
     const fontReady = document.fonts ? Promise.race([document.fonts.load("800 40px Unbounded"), new Promise((r) => setTimeout(r, 350))]) : Promise.resolve();
-    fontReady.then(() => { ro.observe(canvas); io.observe(canvas); });
+    // the dots fly in right after the boot screen lifts
+    const booted = document.documentElement.classList.contains("booted") ? Promise.resolve() : new Promise((r) => window.addEventListener("booted", r, { once: true }));
+    Promise.all([fontReady, booted]).then(() => { ro.observe(canvas); io.observe(canvas); });
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("touchmove", onMove, { passive: true });
     canvas.addEventListener("pointerleave", onLeave);
