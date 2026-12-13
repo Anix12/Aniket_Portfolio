@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { profile, marquee } from "../data";
+import { pixelJump } from "../pixelJump";
+import { openResume, prefetchResume } from "./ResumeViewer";
 
 // The name is drawn as thousands of particles. Move the pointer (or a finger) through it and they scatter, then snap back.
 function useParticleName(canvasRef, text) {
@@ -88,8 +90,8 @@ export function Hero() {
           <div className="hero-side">
             <p className="hero-intro">{profile.intro}</p>
             <div className="hero-actions">
-              <a className="btn btn-light" href="#work">See my work</a>
-              <a className="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+              <a className="btn btn-light" href="#work" onClick={(e) => pixelJump(e, "#work")}>See my work</a>
+              <a className="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={openResume} onMouseEnter={prefetchResume} onFocus={prefetchResume}>Resume</a>
             </div>
           </div>
         </div>

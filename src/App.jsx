@@ -3,6 +3,7 @@ import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { About, Experience, Work, Skills } from "./components/Sections";
 import { Contact } from "./components/Contact";
+import { ResumeViewer } from "./components/ResumeViewer";
 import { profile } from "./data";
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
       <footer className="footer">
         <div className="wrap">© {new Date().getFullYear()} {profile.name}</div>
       </footer>
+      <ResumeViewer />
     </>
   );
 }

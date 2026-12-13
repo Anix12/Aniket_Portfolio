@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
+import { pixelJump } from "../pixelJump";
+import { openResume, prefetchResume } from "./ResumeViewer";
 
 const items = [["About", "#about"], ["Experience", "#experience"], ["Work", "#work"], ["Skills", "#skills"], ["Contact", "#contact"]];
 
@@ -23,9 +25,9 @@ export function Nav() {
         </button>
         <ul id="nav-menu" className="nav-menu">
           {items.map(([label, href]) => (
-            <li key={href}><a href={href} onClick={() => setOpen(false)}>{label}</a></li>
+            <li key={href}><a href={href} onClick={(e) => { setOpen(false); if (href === "#work") pixelJump(e, href); }}>{label}</a></li>
           ))}
-          <li><a className="nav-resume" href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a></li>
+          <li><a className="nav-resume" href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={(e) => { setOpen(false); openResume(e); }} onMouseEnter={prefetchResume} onFocus={prefetchResume}>Resume</a></li>
         </ul>
       </div>
     </nav>
