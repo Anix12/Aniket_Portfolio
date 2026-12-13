@@ -29,7 +29,7 @@
       #boot .cur{display:inline-block;width:.6em;height:1.1em;background:#d8ff5a;vertical-align:-.2em;animation:bt-blink .8s steps(1) infinite}
       @keyframes bt-in{to{opacity:1}}@keyframes bt-type{from{width:0;opacity:1}to{width:28ch;opacity:1}}
       @keyframes bt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bt-blink{50%{opacity:0}}@keyframes bt-lift{to{transform:translateY(-100%);visibility:hidden}}
-      @media (prefers-reduced-motion:reduce){#boot{display:none}}
+      @media (prefers-reduced-motion:reduce){#boot p,#boot .bar i{animation:none!important;opacity:1;width:auto}#boot{animation:bt-hide 0s 1.2s forwards}}@keyframes bt-hide{to{visibility:hidden;opacity:0}}
     </style>
   </head>
   <body>
@@ -45,10 +45,6 @@
         <div class="bar"><i></i></div>
       </div>
     </div>
-    <script>
-      // Show the boot screen once per visit; later page loads go straight in.
-      try { if (sessionStorage.getItem("booted")) { document.getElementById("boot").remove(); document.documentElement.classList.add("booted"); } } catch (e) {}
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

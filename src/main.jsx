@@ -14,11 +14,9 @@ const boot = document.getElementById("boot");
 const start = () => { document.documentElement.classList.add("booted"); window.dispatchEvent(new Event("booted")); };
 if (boot) {
   boot.addEventListener("animationstart", (e) => { if (e.animationName === "bt-lift") setTimeout(start, 250); });
-  boot.addEventListener("animationend", (e) => { if (e.animationName === "bt-lift") boot.remove(); });
-  try { sessionStorage.setItem("booted", "1"); } catch (e) {}
+  boot.addEventListener("animationend", (e) => { if (e.animationName === "bt-lift" || e.animationName === "bt-hide") { start(); boot.remove(); } });
   // safety net: never leave the page waiting
   setTimeout(() => { start(); boot.remove(); }, Math.max(0, 2600 - performance.now()));
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { boot.remove(); start(); }
 } else {
   start();
 }
